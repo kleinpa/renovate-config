@@ -1,40 +1,119 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>kleinpa/renovate-config"],
+  "extends": [
+    "config:recommended"
+  ],
   "timezone": "America/New_York",
   "automerge": true,
   "automergeType": "branch",
+  "internalChecksFilter": "strict",
   "prHourlyLimit": 2,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "packageRules": [
     {
-      "groupName": "dev-tools",
-      "matchDepTypes": ["devDependencies"],
-      "schedule": ["* 0-8 1-7 * 1"]
-    },
-    {
-      "matchManagers": ["bazel-module"],
-      "matchPackageNames": [
-        "bazel_skylib",
-        "platforms",
-        "rules_cc",
-        "rules_distroless",
-        "rules_oci",
-        "rules_pkg",
-        "rules_python"
+      "matchDatasources": [
+        "npm",
+        "pypi",
+        "crate",
+        "go"
       ],
-      "groupName": "dev-tools",
-      "schedule": ["* 0-8 1-7 * 1"]
+      "minimumReleaseAge": "3 days"
     },
     {
+      "groupName": "dev-tools",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "schedule": [
+        "* * 1-3 * *"
+      ]
+    },
+    {
+      "groupName": "dev-tools",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
       "matchManagers": [
-        "github-actions",
-        "devcontainer",
+        "bazel-module",
         "bazelisk",
+        "devcontainer",
+        "github-actions"
+      ],
+      "schedule": [
+        "* * 1-3 * *"
+      ]
+    },
+    {
+      "groupName": "dev-tools",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "matchManagers": [
         "terraform"
       ],
-      "groupName": "dev-tools",
-      "schedule": ["* 0-8 1-7 * 1"]
+      "matchDatasources": [
+        "terraform-provider",
+        "terraform-module",
+        "github-releases"
+      ],
+      "schedule": [
+        "* * 1-3 * *"
+      ]
+    },
+    {
+      "groupName": "python-deps",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "matchManagers": [
+        "pip_requirements"
+      ],
+      "schedule": [
+        "* * 1-3 * *"
+      ]
+    },
+    {
+      "groupName": "rust-deps",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "matchManagers": [
+        "cargo"
+      ],
+      "schedule": [
+        "* * 1-3 * *"
+      ]
+    },
+    {
+      "matchPackageNames": [
+        "/^(ghcr\\.io/)?(kleinpa|lanofdoom)//",
+        "/^https://github\\.com/(kleinpa|lanofdoom)//"
+      ],
+      "groupName": null,
+      "schedule": [
+        "at any time"
+      ],
+      "minimumReleaseAge": null
     }
   ]
 }
