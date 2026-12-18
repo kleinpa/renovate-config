@@ -121,7 +121,8 @@
         "docker"
       ],
       "matchCurrentValue": "/^build\\d+$/",
-      "versioning": "regex:^build(?<major>\\d+)$"
+      "versioning": "regex:^build(?<major>\\d+)$",
+      "maxMajorIncrement": 0
     }
   ]
 }
