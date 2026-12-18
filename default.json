@@ -8,7 +8,9 @@
   "automergeType": "branch",
   "internalChecksFilter": "strict",
   "prHourlyLimit": 2,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "packageRules": [
     {
       "matchDatasources": [
