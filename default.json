@@ -8,9 +8,7 @@
   "automergeType": "branch",
   "internalChecksFilter": "strict",
   "prHourlyLimit": 2,
-  "dependencyDashboard": {
-    "enabled": true
-  },
+  "dependencyDashboard": true,
   "packageRules": [
     {
       "matchDatasources": [
@@ -114,6 +112,14 @@
         "at any time"
       ],
       "minimumReleaseAge": null
+    },
+    {
+      "description": "Image tags like build25338297 are versions: compare by build number",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchCurrentValue": "/^build\\d+$/",
+      "versioning": "regex:^build(?<major>\\d+)$"
     }
   ]
 }
